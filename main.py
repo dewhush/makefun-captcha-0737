@@ -53,6 +53,7 @@ def validate_entry(entry: str) -> None:
     assert entry.strip(), "entry must not be empty or whitespace-only"
     assert "\n" not in entry and "\r" not in entry, "entry must be a single line"
     assert 1 <= len(entry) <= MAX_LEN, "entry must be 1-200 characters"
+    assert entry == entry.rstrip(), "entry must not have trailing whitespace"
 
 
 validate_entry(ENTRY)
